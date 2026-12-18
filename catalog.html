@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог котят питомника Marydivita с поиском и фильтрами">
+    <title>Каталог — Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita — на главную">
+                <img src="images/logo.png" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html" aria-current="page">Каталог</a></li>
+                    <li><a href="order.html">Заявка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему" aria-pressed="false">🌙</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Каталог</span>
+        </nav>
+
+        <section class="section">
+            <h1>Каталог котят</h1>
+            <p>Используйте поиск, фильтр по породе и сортировку.</p>
+        </section>
+
+        <div class="catalog-layout">
+            <aside class="catalog-filters" aria-label="Фильтры каталога">
+                <div class="filter-block">
+                    <label for="search-input">Поиск по имени</label>
+                    <input type="search" id="search-input" placeholder="Например, Барсик">
+                </div>
+
+                <div class="filter-block">
+                    <label for="category-filter">Порода</label>
+                    <select id="category-filter">
+                        <option value="all">Все породы</option>
+                        <option value="mainecoon">Мейн-кун</option>
+                        <option value="british">Британская</option>
+                        <option value="persian">Персидская</option>
+                        <option value="siberian">Сибирская</option>
+                    </select>
+                </div>
+
+                <div class="filter-block">
+                    <label for="sort-select">Сортировка</label>
+                    <select id="sort-select">
+                        <option value="default">По умолчанию</option>
+                        <option value="price-asc">Цена: сначала дешевле</option>
+                        <option value="price-desc">Цена: сначала дороже</option>
+                        <option value="title-asc">Имя: А → Я</option>
+                    </select>
+                </div>
+
+                <button type="button" class="button button--secondary" id="reset-filters">Сбросить</button>
+            </aside>
+
+            <section class="catalog-products" aria-label="Список котят">
+                <p class="products-count" id="products-count" aria-live="polite"></p>
+                <div class="product-grid" id="products-container"></div>
+                <p class="empty-state" id="empty-state" hidden>
+                    😿 Ничего не найдено. Попробуйте изменить запрос или сбросить фильтры.
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Страница котёнка в питомнике Marydivita">
+    <title>Котёнок — Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita — на главную">
+                <img src="images/logo.png" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="order.html">Заявка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему" aria-pressed="false">🌙</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <a href="catalog.html">Каталог</a>
+            <span id="breadcrumb-name">Котёнок</span>
+        </nav>
+
+        <!-- Товар рендерится через main.js из data.js по query string ?id= -->
+        <section class="section" id="product-detail"></section>
+
+        <section class="section" aria-labelledby="specs-title" id="specs-section" hidden>
+            <h2 id="specs-title">Характеристики</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Прокручиваемая таблица характеристик">
+                <table class="product-table">
+                    <caption id="specs-caption">Подробные характеристики котёнка</caption>
+                    <tbody id="specs-body"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <dialog id="order-dialog" class="order-dialog" aria-labelledby="dialog-title">
+        <form id="quick-order-form" method="dialog" novalidate>
+            <div class="dialog-header">
+                <h2 id="dialog-title">Быстрая заявка</h2>
+                <button type="button" class="dialog-close" id="close-order-dialog" aria-label="Закрыть окно">×</button>
+            </div>
+            <div class="field">
+                <label for="quick-name">Имя</label>
+                <input type="text" id="quick-name" name="name" required autocomplete="name">
+                <span class="field-error" id="quick-name-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="quick-email">E-mail</label>
+                <input type="email" id="quick-email" name="email" required autocomplete="email">
+                <span class="field-error" id="quick-email-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="quick-product">Выбранный котёнок</label>
+                <input type="text" id="quick-product" name="product" readonly>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button">Отправить</button>
+                <button type="button" class="button button--secondary" id="cancel-order">Отмена</button>
+            </div>
+            <p class="success-message" id="quick-success" hidden>✓ Заявка подготовлена!</p>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

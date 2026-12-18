@@ -1,0 +1,75 @@
+/* ==========================================================================
+   MOBILE-FIRST RESPONSIVE CSS (КР №4)
+   Базовые стили в style.css написаны для узкого экрана.
+   Здесь — только переопределения для более широких экранов.
+   ========================================================================== */
+
+/* ==========================================================================
+   BREAKPOINT 1: min-width: 768px
+   ========================================================================== */
+@media (min-width: 768px) {
+  .site-header__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .nav-toggle { display: none; }
+  .site-nav__list {
+    display: flex;
+    flex-direction: row;
+    width: auto;
+  }
+  .theme-toggle { align-self: center; }
+
+  .hero {
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    text-align: left;
+  }
+  .hero__content { margin: 0; }
+
+  .advantages-list { grid-template-columns: repeat(2, 1fr); }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .product-detail { grid-template-columns: 1fr 1fr; align-items: start; }
+
+  .request-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .field--full { grid-column: 1 / -1; }
+  .form-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    grid-column: 1 / -1;
+  }
+  .contacts-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ==========================================================================
+   BREAKPOINT 2: min-width: 1200px
+   ========================================================================== */
+@media (min-width: 1200px) {
+  .catalog-layout { grid-template-columns: 280px minmax(0, 1fr); }
+  .catalog-filters {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+  }
+  .product-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .request-form { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .field--full { grid-column: auto; }
+  .form-actions { grid-column: 1 / -1; }
+  .advantages-list { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ==========================================================================
+   PREFERS-REDUCED-MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

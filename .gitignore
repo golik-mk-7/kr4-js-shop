@@ -1,0 +1,38 @@
+# ===== Системные файлы =====
+# macOS
+.DS_Store
+.AppleDouble
+._*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ===== Редакторы и IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*.sublime-project
+*.sublime-workspace
+
+# ===== Node.js (если вдруг появится) =====
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# ===== Временные файлы =====
+*.log
+*.tmp
+*.temp
+.cache/
+
+# ===== Локальные настройки =====
+.env
+.env.local

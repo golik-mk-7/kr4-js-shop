@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Оформление заявки на котёнка из питомника Marydivita">
+    <title>Оформление заявки — Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita — на главную">
+                <img src="images/logo.png" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="order.html" aria-current="page">Заявка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему" aria-pressed="false">🌙</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Оформление заявки</span>
+        </nav>
+
+        <section class="section">
+            <h1>Оформление заявки</h1>
+            <p>Заполните форму — мы свяжемся с вами в течение 24 часов.</p>
+
+            <form class="request-form" id="order-form" novalidate>
+                <div class="field">
+                    <label for="name">Имя *</label>
+                    <input type="text" id="name" name="name" required autocomplete="name" aria-describedby="name-error">
+                    <span class="field-error" id="name-error" role="alert"></span>
+                </div>
+
+                <div class="field">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required autocomplete="email" aria-describedby="email-error">
+                    <span class="field-error" id="email-error" role="alert"></span>
+                </div>
+
+                <div class="field">
+                    <label for="phone">Телефон *</label>
+                    <input type="tel" id="phone" name="phone" required autocomplete="tel" placeholder="+7 (900) 000-00-00" aria-describedby="phone-error">
+                    <span class="field-error" id="phone-error" role="alert"></span>
+                </div>
+
+                <div class="field">
+                    <label for="date">Дата связи *</label>
+                    <input type="date" id="date" name="date" required aria-describedby="date-error">
+                    <span class="field-error" id="date-error" role="alert"></span>
+                </div>
+
+                <div class="field field--full">
+                    <label for="topic">Тема заявки *</label>
+                    <select id="topic" name="topic" required aria-describedby="topic-error">
+                        <option value="">Выберите тему</option>
+                        <option value="order">Заказ котёнка</option>
+                        <option value="consultation">Консультация</option>
+                        <option value="delivery">Доставка</option>
+                    </select>
+                    <span class="field-error" id="topic-error" role="alert"></span>
+                </div>
+
+                <div class="field field--full">
+                    <label for="comment">Комментарий</label>
+                    <textarea id="comment" name="comment" rows="4"></textarea>
+                </div>
+
+                <div class="field field--full">
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="agree" required aria-describedby="agree-error">
+                        <span>Я согласен на обработку персональных данных *</span>
+                    </label>
+                    <span class="field-error" id="agree-error" role="alert"></span>
+                </div>
+
+                <div class="form-actions field--full">
+                    <button type="submit" class="button">Отправить заявку</button>
+                    <p>* Обязательные поля</p>
+                </div>
+            </form>
+
+            <div class="success-message" id="success-message" hidden>
+                <p>✓ Заявка успешно подготовлена! Мы свяжемся с вами в указанную дату.</p>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="info-title">
+            <h2 id="info-title">Как проходит заказ</h2>
+            <ol class="process-steps">
+                <li>Вы заполняете форму заявки</li>
+                <li>Менеджер связывается с вами в течение 24 часов</li>
+                <li>Обсуждаем детали и отвечаем на вопросы</li>
+                <li>Организуем встречу с котёнком</li>
+                <li>Оформляем документы и передаём котёнка</li>
+            </ol>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/validation.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

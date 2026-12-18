@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Корзина питомника Marydivita">
+    <title>Корзина — Питомник Marydivita</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita — на главную">
+                <img src="images/logo.png" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="order.html">Заявка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart" aria-current="page">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему" aria-pressed="false">🌙</button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <nav class="breadcrumbs" aria-label="Хлебные крошки">
+            <a href="index.html">Главная</a>
+            <span>Корзина</span>
+        </nav>
+
+        <section class="section">
+            <h1>Корзина</h1>
+
+            <div class="cart-empty" id="cart-empty" hidden>
+                <p>🛒 В корзине пока пусто.</p>
+                <a href="catalog.html" class="button">Перейти в каталог</a>
+            </div>
+
+            <div class="cart-content" id="cart-content" hidden>
+                <ul class="cart-list" id="cart-list"></ul>
+
+                <div class="cart-summary">
+                    <p class="cart-summary__row">
+                        Позиций: <span id="cart-items-count">0</span>
+                    </p>
+                    <p class="cart-summary__row cart-summary__row--total">
+                        Итого: <span id="cart-total">0 ₽</span>
+                    </p>
+                    <div class="cart-actions">
+                        <a href="order.html" class="button">Оформить заявку</a>
+                        <button type="button" class="button button--secondary" id="clear-cart">Очистить корзину</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

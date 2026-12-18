@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Питомник котиков Marydivita — котята с любовью и заботой">
+    <title>Питомник Marydivita — Главная</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Перейти к основному содержимому</a>
+
+    <header class="site-header">
+        <div class="site-header__inner">
+            <a href="index.html" class="site-logo" aria-label="Marydivita — на главную">
+                <img src="images/logo.png" alt="Логотип питомника Marydivita" class="site-logo__img" width="80" height="80">
+            </a>
+
+            <nav class="site-nav" aria-label="Основная навигация">
+                <button class="nav-toggle" aria-label="Открыть меню" aria-expanded="false" aria-controls="nav-list">
+                    <span class="nav-toggle__icon"></span>
+                </button>
+                <ul class="site-nav__list" id="nav-list">
+                    <li><a href="index.html" aria-current="page">Главная</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="order.html">Заявка</a></li>
+                    <li><a href="contacts.html">Контакты</a></li>
+                    <li>
+                        <a href="cart.html" class="nav-cart">
+                            Корзина
+                            <span class="cart-counter" id="cart-counter" aria-label="Товаров в корзине">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <button class="theme-toggle" id="theme-toggle" aria-label="Переключить тёмную тему" aria-pressed="false">
+                🌙
+            </button>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="hero__content">
+                <p class="eyebrow">ПИТОМНИК MARYDIVITA</p>
+                <h1 id="hero-title">Котята с любовью и заботой</h1>
+                <p class="hero__lead">
+                    В нашем питомнике царит атмосфера любви и заботы,
+                    где каждый котёнок растёт в тёплой и дружелюбной обстановке.
+                </p>
+                <a href="#popular" class="button">Перейти к котикам</a>
+            </div>
+        </section>
+
+        <section class="section" id="advantages" aria-labelledby="advantages-title">
+            <h2 id="advantages-title">Преимущества нашего питомника</h2>
+            <ul class="advantages-list">
+                <li>Здоровые котята с документами</li>
+                <li>Профессиональная забота и воспитание</li>
+                <li>Помощь в адаптации и уходе</li>
+                <li>Пожизненная поддержка владельцев</li>
+                <li>Много котиков!</li>
+            </ul>
+        </section>
+
+        <!-- Популярные котики — генерируются через JavaScript -->
+        <section class="section" id="popular" aria-labelledby="popular-title">
+            <h2 id="popular-title">Популярные котики</h2>
+            <p class="section__note">Карточки на этой странице создаются скриптом <code>catalog.js</code> из массива <code>data.js</code>.</p>
+            <div class="product-grid" id="popular-products"></div>
+        </section>
+    </main>
+
+    <!-- Модальное окно -->
+    <dialog id="order-dialog" class="order-dialog" aria-labelledby="dialog-title">
+        <form id="quick-order-form" method="dialog" novalidate>
+            <div class="dialog-header">
+                <h2 id="dialog-title">Быстрая заявка</h2>
+                <button type="button" class="dialog-close" id="close-order-dialog" aria-label="Закрыть окно">×</button>
+            </div>
+            <div class="field">
+                <label for="quick-name">Имя</label>
+                <input type="text" id="quick-name" name="name" required autocomplete="name">
+                <span class="field-error" id="quick-name-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="quick-email">E-mail</label>
+                <input type="email" id="quick-email" name="email" required autocomplete="email">
+                <span class="field-error" id="quick-email-error" role="alert"></span>
+            </div>
+            <div class="field">
+                <label for="quick-product">Выбранный котёнок</label>
+                <input type="text" id="quick-product" name="product" readonly>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button">Отправить</button>
+                <button type="button" class="button button--secondary" id="cancel-order">Отмена</button>
+            </div>
+            <p class="success-message" id="quick-success" hidden>✓ Заявка подготовлена!</p>
+        </form>
+    </dialog>
+
+    <footer class="site-footer">
+        <p>© 2026 Питомник Marydivita. Все права защищены котиками.</p>
+        <p>Дисциплина: Фронтенд и бэкенд разработка. КР №4 — JavaScript-интерактивность.</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/catalog.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
