@@ -4,6 +4,7 @@
 // • ошибки выводятся на страницу через textContent в span.field-error
 // • aria-invalid="true" на проблемных полях
 // • успешное сообщение — в DOM, не alert()
+// • после успешной отправки корзина очищается (имитация оформления заказа)
 // ==========================================================================
 
 // Правила проверки одного поля.
@@ -108,6 +109,11 @@ function setupFormValidation(formId, successId) {
       successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
     form.reset();
+
+    // Очистка корзины после успешной заявки (имитация оформления заказа)
+    if (typeof clearCart === 'function') {
+      clearCart();
+    }
 
     // Если форма внутри модалки — закрываем
     const dialog = form.closest('dialog');

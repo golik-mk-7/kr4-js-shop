@@ -5,11 +5,6 @@
 // addEventListener. Данные выводятся ТОЛЬКО через textContent (безопасно).
 // ==========================================================================
 
-// Форматирование цены: 100000 -> "100 000 ₽"
-function formatPrice(value) {
-  return value.toLocaleString('ru-RU') + ' ₽';
-}
-
 // Создание одной карточки товара через createElement (безопасный вывод).
 function createProductCard(product) {
   const card = document.createElement('article');
@@ -131,7 +126,7 @@ function toggleEmptyState(count) {
 // Полный цикл перерисовки каталога.
 function refreshCatalog() {
   const container = document.querySelector('#products-container');
-  if (!container) return; // защита: на других страницах контейнера нет
+  if (!container) return; // Это защита от падения на страницах без контейнера.
   const filtered = getFilteredProducts();
   renderProducts(container, filtered);
   updateCount(filtered.length);
